@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>James Don — Photographer Portfolio</title>
+    <!-- Favicon placeholder -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📷</text></svg>" />
+  </head>
+  <body class="bg-[#EAEAEA] text-[#111111] font-sans antialiased selection:bg-[#FFC72C]/40 selection:text-black">
+    <!-- Main Studio Layout Container -->
+    <div id="app" class="studio-grid min-h-screen flex flex-col justify-between relative overflow-x-hidden p-0">
+      
+      <!-- Studio Control Bar (Top Navigation) -->
+      <header class="w-full bg-white/80 backdrop-blur-md border-b border-black/5 px-6 py-4 flex flex-col md:flex-row gap-4 justify-between items-center z-50 sticky top-0">
+        <div class="flex items-center gap-4">
+          <!-- Small logo icon -->
+          <div class="w-10 h-10 bg-[#FFC72C]/15 flex items-center justify-center rounded-lg border border-[#FFC72C]/30 text-lg group cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95" id="header-logo-container">
+            <span class="font-display font-black text-black">JD</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-display font-bold tracking-tight text-neutral-900">James Don</h1>
+            <p class="text-xs text-neutral-500 font-mono tracking-wider uppercase">Editorial & Art Photographer</p>
+          </div>
+        </div>
+
+        <!-- Controls container -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- View Modes Toggle -->
+          <div class="bg-neutral-100 p-0.5 rounded-xl border border-black/5 flex items-center shadow-inner">
+            <button id="btn-grid-mode" class="px-4 py-2 rounded-lg text-xs font-medium tracking-wide transition-all duration-200 flex items-center gap-2 text-neutral-700 hover:text-black hover:bg-white" title="Print Layout View">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid-2x2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+              <span>Grid Board</span>
+            </button>
+            <button id="btn-book-mode" class="px-4 py-2 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 flex items-center gap-2 bg-white text-black shadow-sm" title="Interactive Book Reader">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path d="m16 12 2 2 4-4"/></svg>
+              <span>Book Spreads</span>
+            </button>
+          </div>
+
+          <!-- Color Customizer Options -->
+          <div class="flex items-center gap-1.5 border-l border-r border-black/10 px-3 py-1">
+            <span class="text-[10px] uppercase font-mono tracking-wider text-neutral-400 mr-1 hidden sm:inline">Theme:</span>
+            <button class="w-5 h-5 rounded-full bg-[#FFC72C] border-2 border-white ring-1 ring-black/15 transition-transform hover:scale-110 active:scale-95" id="theme-yellow" title="Aesthetic Yellow (Default)"></button>
+            <button class="w-5 h-5 rounded-full bg-[#059669] border-2 border-white ring-1 ring-black/15 transition-transform hover:scale-110 active:scale-95 grayscale" id="theme-emerald" title="Nordic Forest Green"></button>
+            <button class="w-5 h-5 rounded-full bg-[#2563EB] border-2 border-white ring-1 ring-black/15 transition-transform hover:scale-110 active:scale-95 grayscale" id="theme-cobalt" title="Modern Gallery Blue"></button>
+            <button class="w-5 h-5 rounded-full bg-[#1F2937] border-2 border-white ring-1 ring-black/15 transition-transform hover:scale-110 active:scale-95 grayscale" id="theme-charcoal" title="Monochrome Fine-Art"></button>
+          </div>
+
+          <button id="btn-quick-contact" class="bg-black hover:bg-neutral-800 text-white font-medium text-xs rounded-xl px-4 py-2.5 transition-all shadow-sm flex items-center gap-1.5 active:scale-95 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Hire James</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Central Exhibition Area -->
+      <main class="flex-grow flex items-center justify-center py-8 px-4 md:px-8 w-full">
+        
+        <!-- ================= BOOK READER VIEW ================= -->
+        <div id="layout-book" class="w-full flex flex-col items-center justify-center max-w-6xl mx-auto transition-opacity duration-300">
+          
+          <!-- Outer Book Container with Spine Shadow & Pagination -->
+          <div class="relative w-full flex justify-center py-4">
+            
+            <!-- Floating Navigation Buttons (Side-Paddles) -->
+            <button id="btn-prev" class="absolute left-0 md:-left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border border-neutral-200/80 shadow-md flex items-center justify-center text-neutral-700 hover:text-black hover:scale-105 active:scale-95 transition-all z-40 disabled:opacity-30 disabled:pointer-events-none cursor-pointer" aria-label="Previous Page">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="btn-next" class="absolute right-0 md:-right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border border-neutral-200/80 shadow-md flex items-center justify-center text-neutral-700 hover:text-black hover:scale-105 active:scale-95 transition-all z-40 disabled:opacity-30 disabled:pointer-events-none cursor-pointer" aria-label="Next Page">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <!-- Book Double-Page Canvas -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-2 bg-white booklet-shadow origin-center rounded-sm overflow-hidden relative border border-black/10 max-w-5xl" id="book-spine-canvas">
+              
+              <!-- Left Page Pane -->
+              <div id="left-page-pane" class="bg-white min-h-[500px] md:min-h-[660px] relative transition-all duration-300 flex flex-col justify-between page-seam-left border-b md:border-b-0 md:border-r border-black/5 select-text">
+                <!-- Page Content injected dynamically by JS -->
+              </div>
+
+              <!-- Right Page Pane -->
+              <div id="right-page-pane" class="bg-white min-h-[500px] md:min-h-[660px] relative transition-all duration-300 flex flex-col justify-between page-seam-right select-text">
+                <!-- Page Content injected dynamically by JS -->
+              </div>
+              
+              <!-- Seam Center Accent for Realism on Desktop -->
+              <div class="absolute left-1/2 top-0 bottom-0 w-[12px] -translate-x-1/2 book-spine-spine pointer-events-none z-30 hidden md:block" id="book-realistic-spine"></div>
+            </div>
+
+          </div>
+
+          <!-- Active Page Indicators and Jump Slider -->
+          <div class="mt-8 flex flex-col items-center gap-3 w-full max-w-sm">
+            <div class="flex items-center gap-4 text-xs font-mono font-medium text-neutral-500 uppercase tracking-widest">
+              <span id="page-nav-info">Spread 1 of 5</span>
+            </div>
+            
+            <!-- Desktop/Mobile pagination dots -->
+            <div class="flex items-center gap-2" id="pagination-dots-container">
+              <!-- Indicators dynamically loaded -->
+            </div>
+            
+            <p class="text-[10px] text-neutral-400 font-mono text-center max-w-xs mt-1">
+              * Fully responsive double-page layout. Drag or use arrow keys <kbd class="px-1 py-0.5 bg-white border rounded text-neutral-600 shadow-xs">←</kbd> <kbd class="px-1 py-0.5 bg-white border rounded text-neutral-600 shadow-xs">→</kbd> to browse.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- ================= GALLERY BENTO GRID BOARD ================= -->
+        <div id="layout-grid" class="w-full max-w-7xl mx-auto hidden pb-12 transition-opacity duration-300">
+          <div class="mb-10 text-center max-w-xl mx-auto">
+            <span class="text-xs font-mono uppercase bg-[#FFC72C]/20 text-neutral-900 px-3 py-1 rounded-full tracking-widest font-semibold inline-block mb-3" id="badge-overview-color">EXHIBITION VIEW</span>
+            <h2 class="text-3xl font-display font-extrabold tracking-tight text-neutral-900">Portfolio Print Sheet Grid</h2>
+            <p class="text-sm text-neutral-500 mt-2">
+              Viewing all pages of the design booklet side-by-side as they are printed in original magazine boards. Click any board below to enter interactive booklet mode!
+            </p>
+          </div>
+
+          <!-- All sheets grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 xl:gap-10 pb-8" id="grid-cards-container">
+            <!-- Cards will be populated with exact HTML templates matching the sheets! -->
+          </div>
+        </div>
+
+      </main>
+
+      <!-- App Status & Decorative Footer -->
+      <footer class="w-full bg-white/50 backdrop-blur-sm border-t border-black/5 py-4 px-6 flex flex-col sm:flex-row justify-between items-center text-xs text-neutral-400 font-mono relative z-40">
+        <div class="mb-2 sm:mb-0 text-center sm:text-left">
+          <span>&copy; <span id="footer-year">2026</span> JAMES DON. ALL RIGHTS RESERVED.</span>
+        </div>
+        <div class="flex items-center gap-4 justify-center">
+          <a href="#" class="hover:text-black transition-colors" id="btn-terms">TERMS OF USE</a>
+          <span>&bull;</span>
+          <a href="#" class="hover:text-[#FFC72C] transition-colors" id="btn-privacy">PRIVACY POLICY</a>
+          <span>&bull;</span>
+          <span class="text-neutral-500 flex items-center gap-1">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>PORTFOLIO DIGITAL MASTER</span>
+          </span>
+        </div>
+      </footer>
+
+      <!-- ================= PORTFOLIO HIDDEN TEMPLATES (EXACT DATA AS PRINT PAGES) ================= -->
+      <div id="hidden-pages" class="hidden">
+        
+        <!-- PAGE 0: COVER -->
+        <div data-page-index="0" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 relative overflow-hidden bg-white select-text">
+          <!-- Crop mark guides for print replica -->
+          <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-neutral-200/60 pointer-events-none"></div>
+          <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-neutral-200/60 pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-neutral-200/60 pointer-events-none"></div>
+          <div class="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-neutral-200/60 pointer-events-none"></div>
+
+          <!-- Top Section: Logo & Details -->
+          <div class="flex flex-col sm:flex-row justify-between items-start gap-4 z-10 w-full relative">
+            <!-- Design Angle crop mark accent -->
+            <div class="absolute -top-3 -left-3 w-8 h-8 rounded-sm pointer-events-none opacity-30 border border-neutral-400"></div>
+            
+            <!-- Left space placeholder (Yellow shape will overlap) -->
+            <div class="w-1/2 h-4 sm:h-2"></div>
+            
+            <!-- Right Typography list -->
+            <div class="text-right flex flex-col items-end self-end sm:self-auto">
+              <h2 class="text-2xl font-display font-medium tracking-widest text-neutral-900 leading-none mb-1 dynamic-theme-text" style="font-size: clamp(1.5rem, 5vw, 1.875rem);">
+                JAMES DON
+              </h2>
+              <p class="text-xs font-mono uppercase text-neutral-400 tracking-widest mb-4">Photographer</p>
+              
+              <div class="text-[10px] md:text-xs text-neutral-500 font-mono space-y-0.5 text-right tracking-tight">
+                <div>yourname@company.com</div>
+                <div>www.yourcompany.com</div>
+                <div>north street avenue</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Section: Portfolio word overlap shape -->
+          <div class="my-auto py-4 relative z-10 w-full flex flex-col justify-center min-h-[220px]">
+            <!-- Beautiful Yellow Overlapping Block -->
+            <div class="absolute left-4 top-0 w-[42%] aspect-[3/4] bg-[#FFC72C] opacity-100 z-0 dynamic-theme-bg flex items-start p-4 transition-all duration-300">
+              <!-- Frame angle decoration showing craft -->
+              <div class="w-5 h-5 border-t border-l border-white/50"></div>
+            </div>
+
+            <!-- Big Title overlap -->
+            <div class="relative z-10 pl-6 leading-none mt-10 md:mt-14">
+              <h1 class="text-6xl md:text-7.5xl font-display font-black tracking-tight text-[#111111] uppercase select-none cursor-default mb-0 leading-none">
+                Portfolio
+              </h1>
+              <!-- Double lines -->
+              <div class="w-16 h-1 bg-[#111111] mt-4 ml-1"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Section: Image Grid overlapping -->
+          <div class="flex justify-between items-end relative w-full z-10">
+            <!-- Small floating black square -->
+            <div class="w-4 h-4 bg-[#111111] mb-2 cursor-pointer transition-transform hover:rotate-45" title="Editorial Element"></div>
+
+            <!-- Primary Photographer Headshot Frame (Exactly matching page cover) -->
+            <div class="w-[58%] aspect-[4/3] bg-neutral-100 border border-black/5 shadow-sm overflow-hidden relative group cursor-pointer" id="cover-photo-lightbox">
+              <!-- Absolute fine crop corners -->
+              <div class="absolute inset-0 border border-white/10 z-10 pointer-events-none"></div>
+              <img src="/src/assets/images/james_profile_1779425675124.png" 
+                   alt="James Don Portfolio Cover Profile" 
+                   class="w-full h-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                   referrerpolicy="no-referrer" />
+            </div>
+
+            <!-- Accent small yellow blocks -->
+            <div class="w-6 h-6 bg-[#FFC72C] dynamic-theme-bg mb-2" id="cover-bottom-bracket"></div>
+          </div>
+        </div>
+
+        <!-- PAGE 1: ABOUT ME -->
+        <div data-page-index="1" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold mb-1">01 / INTRODUCTION</h3>
+              <h2 class="text-3xl font-display font-bold uppercase tracking-tight text-neutral-900">About Me</h2>
+            </div>
+            <div class="w-8 h-8 rounded-sm bg-neutral-900 flex items-center justify-center text-white text-xs font-mono font-bold" title="Page 1">
+              01
+            </div>
+          </div>
+
+          <!-- Middle core visual & story -->
+          <div class="my-auto py-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            
+            <!-- Floating Image holding area -->
+            <div class="sm:col-span-7 relative group cursor-pointer" id="about-photo-lightbox">
+              <div class="absolute -top-2 -left-2 w-8 h-6 border-t font-mono text-[8px] text-neutral-400 pl-1 uppercase">Aesth</div>
+              <div class="absolute bottom-0 right-0 w-[40px] h-[40px] bg-[#FFC72C]/10 z-0 dynamic-theme-bg-light"></div>
+              <div class="relative z-10 border border-black/5 bg-neutral-50 overflow-hidden aspect-[3/4]">
+                <img src="/src/assets/images/james_about_1779425695185.png" 
+                     alt="Hello, I'm James Don portrait" 
+                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                     referrerpolicy="no-referrer" />
+              </div>
+            </div>
+
+            <!-- Hello overlap panel -->
+            <div class="sm:col-span-5 flex flex-col justify-between h-full bg-neutral-50/50 p-4 border border-black/5 rounded-sm">
+              <div class="mb-4">
+                <span class="text-[10px] font-mono uppercase bg-neutral-200 px-2 py-0.5 rounded text-neutral-600 block w-max mb-1">Photographer</span>
+                <h4 class="text-xl font-display font-black text-neutral-900 leading-tight">
+                  Hello, I'm James.
+                </h4>
+              </div>
+
+              <!-- Yellow Social Sidebar block (Exact styling from reference) -->
+              <div class="bg-[#FFC72C] text-black p-3.5 dynamic-theme-bg shadow-sm transition-all duration-300">
+                <p class="text-[10px] font-mono uppercase text-black/50 font-bold mb-2 tracking-wide">Social Media Handles</p>
+                <ul class="text-[11px] font-mono space-y-1 font-semibold">
+                  <li class="flex items-center gap-1.5 hover:text-white cursor-pointer"><span class="text-black/55">&bull;</span> Facebook</li>
+                  <li class="flex items-center gap-1.5 hover:text-white cursor-pointer"><span class="text-black/55">&bull;</span> Instagram</li>
+                  <li class="flex items-center gap-1.5 hover:text-white cursor-pointer"><span class="text-black/55">&bull;</span> Twitter</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom description layout text -->
+          <div class="w-full">
+            <p class="text-neutral-600 text-xs leading-relaxed md:text-[13px] font-sans">
+              Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. My focus lies in the organic play of natural lights, window sunshafts, and clean minimal art subjects.
+            </p>
+            <div class="w-full h-[1px] bg-neutral-100 mt-5"></div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: TABLE OF CONTENT -->
+        <div data-page-index="2" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold mb-1">02 / INDEX</h3>
+              <h2 class="text-3xl font-display font-bold uppercase tracking-tight text-neutral-900">Table of Content</h2>
+            </div>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 2">
+              02
+            </div>
+          </div>
+
+          <!-- Middle: Clickable List with Dotted Leaders (Exactly requested style) -->
+          <div class="my-auto py-8">
+            <nav class="space-y-5" aria-label="Book Table of Contents">
+              
+              <!-- Term 01 -->
+              <div class="group cursor-pointer toc-link" data-target-page="3">
+                <div class="flex items-end justify-between">
+                  <div class="flex items-baseline gap-1.5 pr-2 bg-white z-10 transition-colors group-hover:text-[#FFC72C] dynamic-theme-hover-text">
+                    <span class="text-xs font-mono text-neutral-400 group-hover:text-black">01 &mdash;</span>
+                    <span class="text-sm md:text-base font-display font-bold text-neutral-800 uppercase tracking-wider group-hover:translate-x-1 transition-transform">Project 01</span>
+                  </div>
+                  <div class="flex-grow border-b border-dashed border-neutral-300 h-1 mx-2"></div>
+                  <div class="pl-2 pr-1 text-sm font-mono text-[#FFC72C] font-bold dynamic-theme-text z-10">
+                    page 03
+                  </div>
+                </div>
+                <p class="text-[11px] text-neutral-400 font-mono mt-1 pl-8">Dried Botanical Shadow play series</p>
+              </div>
+
+              <!-- Term 02 -->
+              <div class="group cursor-pointer toc-link" data-target-page="5">
+                <div class="flex items-end justify-between">
+                  <div class="flex items-baseline gap-1.5 pr-2 bg-white z-10 transition-colors group-hover:text-[#FFC72C] dynamic-theme-hover-text">
+                    <span class="text-xs font-mono text-neutral-400 group-hover:text-black">02 &mdash;</span>
+                    <span class="text-sm md:text-base font-display font-bold text-neutral-800 uppercase tracking-wider group-hover:translate-x-1 transition-transform">Project 02</span>
+                  </div>
+                  <div class="flex-grow border-b border-dashed border-neutral-300 h-1 mx-2"></div>
+                  <div class="pl-2 pr-1 text-sm font-mono text-[#FFC72C] font-bold dynamic-theme-text z-10">
+                    page 05
+                  </div>
+                </div>
+                <p class="text-[11px] text-neutral-400 font-mono mt-1 pl-8">Scandinavian Interior Pottery structures</p>
+              </div>
+
+              <!-- Term 03 -->
+              <div class="group cursor-pointer toc-link" data-target-page="7">
+                <div class="flex items-end justify-between">
+                  <div class="flex items-baseline gap-1.5 pr-2 bg-white z-10 transition-colors group-hover:text-[#FFC72C] dynamic-theme-hover-text">
+                    <span class="text-xs font-mono text-neutral-400 group-hover:text-black">03 &mdash;</span>
+                    <span class="text-sm md:text-base font-display font-bold text-neutral-800 uppercase tracking-wider group-hover:translate-x-1 transition-transform">Project 03</span>
+                  </div>
+                  <div class="flex-grow border-b border-dashed border-neutral-300 h-1 mx-2"></div>
+                  <div class="pl-2 pr-1 text-sm font-mono text-[#FFC72C] font-bold dynamic-theme-text z-10">
+                    page 07
+                  </div>
+                </div>
+                <p class="text-[11px] text-neutral-400 font-mono mt-1 pl-8">Culinary Citrus Still Life window pane shadow play</p>
+              </div>
+
+            </nav>
+          </div>
+
+          <!-- Bottom: Double thick line decoration -->
+          <div class="flex items-center gap-1 w-full bg-neutral-50 px-4 py-3 border border-black/5 rounded-sm">
+            <!-- Thick visual bar accent exactly like image brochure -->
+            <div class="w-3 h-10 bg-[#FFC72C] dynamic-theme-bg rounded-l-xs"></div>
+            <div class="w-1.5 h-10 bg-neutral-900 rounded-r-xs"></div>
+            <div class="ml-4 font-mono text-[9px] text-neutral-400 flex flex-col justify-center">
+              <span>DESIGN BOOKLET MULTI-SPREAD VERSION</span>
+              <span>COPENHAGEN EDITION &bull; 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 3: PROJECT 01 INTRO -->
+        <div data-page-index="3" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold mb-1">03 / PROJECT PORTFOLIO</h3>
+              <div class="flex items-baseline gap-2">
+                <h2 class="text-2xl md:text-3.5xl font-display font-black uppercase text-neutral-900">Project 01</h2>
+                <span class="text-neutral-300 font-display text-lg">/</span>
+                <span class="text-xs font-mono text-neutral-500 font-semibold uppercase">PAMPAS & FLORA</span>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 3">
+              03
+            </div>
+          </div>
+
+          <!-- Middle core visual & story -->
+          <div class="my-auto py-5 relative group cursor-pointer" id="p1-main-lightbox">
+            <!-- Yellow offset bottom shape -->
+            <div class="absolute -bottom-2 -left-2 w-[45%] h-14 bg-[#FFC72C]/10 dynamic-theme-bg-light pointer-events-none rounded-xl"></div>
+            <div class="relative z-10 border border-black/5 overflow-hidden aspect-[4/3] bg-neutral-100">
+              <img src="/src/assets/images/project_1_dried_flowers_1779425714545.png" 
+                   alt="Dried Botanical shadow series" 
+                   class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                   referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Bottom description layout text -->
+          <div class="w-full">
+            <div class="flex justify-between items-start gap-3">
+              <div class="w-8 h-px bg-neutral-300 mt-2.5"></div>
+              <p class="text-neutral-500 text-[11px] leading-relaxed font-mono flex-grow">
+                This opening collection represents high-contrast photography focusing on delicate wild grass reflections, concrete vase geometries, and warm afternoon beams casting fine-art lines.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 4: PROJECT 01 GALLERY -->
+        <div data-page-index="4" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <h2 class="text-xs font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold">04 / DIHEDRAL LINES</h2>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 4">
+              04
+            </div>
+          </div>
+
+          <!-- Middle gallery (Two overlapping minimalist blocks as in image Spread 1) -->
+          <div class="my-auto py-6 grid grid-cols-12 gap-3 items-center relative">
+            <div class="col-span-7 bg-neutral-50 border border-black/5 p-2 rounded-xs group cursor-pointer relative" id="p1-g1-lightbox">
+              <img src="https://picsum.photos/seed/pampas1/300/400" 
+                   alt="Botanical shadow 1" 
+                   class="w-full aspect-[3/4] object-cover rounded-xs filter grayscale-[40%]"
+                   referrerpolicy="no-referrer" />
+              <div class="absolute bottom-4 left-4 font-mono text-[8px] bg-white/90 px-1.5 py-0.5 text-neutral-500 rounded border border-black/5">PLATE 01A</div>
+            </div>
+            
+            <div class="col-span-5 flex flex-col gap-3">
+              <div class="bg-[#FFC72C]/10 dynamic-theme-bg-light border border-black/5 p-2 rounded-xs group cursor-pointer relative" id="p1-g2-lightbox">
+                <img src="https://picsum.photos/seed/pampas2/280/200" 
+                     alt="Botanical shadow 2" 
+                     class="w-full aspect-square object-cover rounded-xs"
+                     referrerpolicy="no-referrer" />
+                <div class="absolute top-2 right-2 font-mono text-[8px] bg-black text-white px-1 ml-1 rounded">01B</div>
+              </div>
+              <div class="text-[10px] text-neutral-400 font-mono leading-tight pl-2">
+                &ldquo;Fine stems filtering pure daylight shafts.&rdquo;
+              </div>
+            </div>
+
+            <!-- Crop mark fine decoration -->
+            <div class="absolute -bottom-2 right-4 w-4 h-4 border-b border-r border-neutral-400 opacity-20 pointer-events-none"></div>
+          </div>
+
+          <!-- Bottom details -->
+          <div class="flex items-center justify-between border-t border-neutral-100 pt-4 w-full">
+            <div>
+              <h4 class="text-xs font-mono font-bold text-neutral-800 uppercase tracking-widest mb-0.5">Title Here</h4>
+              <p class="text-[10px] font-mono text-neutral-400">SERIES DIHEDRAL LINES &bull; COPENHAGEN</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-100 text-neutral-700 rounded select-all" title="Shoot Year">2019 / 2020</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 5: PROJECT 02 INTRO -->
+        <div data-page-index="5" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold mb-1">05 / SPACE STYLE</h3>
+              <div class="flex items-baseline gap-2">
+                <h2 class="text-2xl md:text-3.5xl font-display font-black uppercase text-neutral-900">Project 02</h2>
+                <span class="text-neutral-300 font-display text-lg">/</span>
+                <span class="text-xs font-mono text-neutral-500 font-semibold uppercase">INTERIOR SCAPE</span>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 5">
+              05
+            </div>
+          </div>
+
+          <!-- Middle core visual & story -->
+          <div class="my-auto py-5 relative group cursor-pointer" id="p2-main-lightbox">
+            <!-- Decorative border lines replicating print crop layouts -->
+            <div class="absolute -top-1 -right-1 w-6 h-6 border-t border-r border-neutral-300/60 pointer-events-none"></div>
+            <div class="relative z-10 border border-black/5 overflow-hidden aspect-[3/4] bg-neutral-100">
+              <img src="/src/assets/images/project_2_interior_1779425731288.png" 
+                   alt="Interior Scape wooden stool and terracotta vase series" 
+                   class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                   referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Bottom section description layout text -->
+          <div class="w-full flex items-center justify-between">
+            <p class="text-neutral-500 text-[11px] leading-relaxed font-mono max-w-sm">
+              Exploring organic Nordic furnitures and modern terracotta geometries, creating minimalist architectural forms underneath palm leaf shadows.
+            </p>
+            <div class="w-8 h-8 bg-[#FFC72C] dynamic-theme-bg flex items-center justify-center rounded-xs self-end mb-1" id="p2-bottom-accent-box">
+              <span class="text-[9px] font-mono font-bold text-black select-none">P2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 6: PROJECT 02 GALLERY -->
+        <div data-page-index="6" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <h2 class="text-xs font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold">06 / MINIMAL FORMS</h2>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 6">
+              06
+            </div>
+          </div>
+
+          <!-- Middle grid gallery -->
+          <div class="my-auto py-6 grid grid-cols-12 gap-3 items-stretch relative">
+            <div class="col-span-5 flex flex-col justify-between gap-3">
+              <div class="bg-neutral-50 border border-black/5 p-2 rounded-xs group cursor-pointer relative h-full" id="p2-g1-lightbox">
+                <img src="https://picsum.photos/seed/interior1/200/200" 
+                     alt="Clay pottery details" 
+                     class="w-full h-full aspect-square object-cover rounded-xs"
+                     referrerpolicy="no-referrer" />
+                <div class="absolute bottom-4 left-4 font-mono text-[8.5px] bg-[#FFC72C] text-black font-extrabold px-1.5 py-0.5 rounded dynamic-theme-bg">02C</div>
+              </div>
+              <div class="text-[10px] text-neutral-400 font-mono leading-tight pl-1">
+                &ldquo;Pure organic mud materials, fired concrete.&rdquo;
+              </div>
+            </div>
+
+            <div class="col-span-7 bg-[#FFC72C]/10 dynamic-theme-bg-light border border-black/5 p-2 rounded-xs group cursor-pointer relative" id="p2-g2-lightbox">
+              <img src="https://picsum.photos/seed/interior3/300/400" 
+                   alt="Interior furniture structure shadow" 
+                   class="w-full aspect-[3/4] object-cover rounded-xs filter grayscale-[20%]"
+                   referrerpolicy="no-referrer" />
+              <div class="absolute top-4 right-4 font-mono text-[8px] bg-white/95 text-neutral-600 px-2 py-0.5 rounded border border-black/5 uppercase">SHADE-PLAY 02D</div>
+            </div>
+          </div>
+
+          <!-- Bottom details -->
+          <div class="flex items-center justify-between border-t border-neutral-100 pt-4 w-full">
+            <div>
+              <h4 class="text-xs font-mono font-bold text-neutral-800 uppercase tracking-widest mb-0.5">Title Here</h4>
+              <p class="text-[10px] font-mono text-neutral-400">ORGANIC ARCHITECTURAL ESSENCE</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-900 text-white rounded select-all" title="Shoot Year">2020 / 2021</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 7: PROJECT 03 INTRO -->
+        <div data-page-index="7" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold mb-1">07 / CITRUS STILL LIFE</h3>
+              <div class="flex items-baseline gap-2">
+                <h2 class="text-2xl md:text-3.5xl font-display font-black uppercase text-neutral-900">Project 03</h2>
+                <span class="text-neutral-300 font-display text-lg">/</span>
+                <span class="text-xs font-mono text-neutral-500 font-semibold uppercase">LIGHT HARVEST</span>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 7">
+              07
+            </div>
+          </div>
+
+          <!-- Middle core visual & story -->
+          <div class="my-auto py-5 relative group cursor-pointer" id="p3-main-lightbox">
+            <div class="absolute -top-2 -left-2 w-[40px] h-[40px] bg-neutral-100 border border-neutral-200 text-neutral-400 font-mono text-[9px] flex items-center justify-center rounded-sm">03-E</div>
+            <div class="relative z-10 border border-black/5 overflow-hidden aspect-[4/3] bg-neutral-100">
+              <img src="/src/assets/images/project_3_tabletop_1779425750873.png" 
+                   alt="Culinary citrus and linen series" 
+                   class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                   referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Bottom section description layout text -->
+          <div class="w-full">
+            <div class="flex justify-between items-start gap-4">
+              <div class="w-12 h-0.5 bg-[#FFC72C] dynamic-theme-bg mt-2.5"></div>
+              <p class="text-neutral-500 text-[11px] leading-relaxed font-mono flex-grow">
+                A photographic study on kitchen raw-linen table arrangements. Dramatic high-angles document the crisp skin of lemons and the green translucency of grapes through window pane patterns.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 8: PROJECT 03 GALLERY -->
+        <div data-page-index="8" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 bg-white select-text relative">
+          <!-- Top section -->
+          <div class="flex justify-between items-start">
+            <h2 class="text-xs font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold">08 / CULINARY GRAPH</h2>
+            <div class="w-8 h-8 rounded-sm bg-neutral-100 flex items-center justify-center text-neutral-800 text-xs font-mono font-bold border border-black/5" title="Page 8">
+              08
+            </div>
+          </div>
+
+          <!-- Middle grid gallery -->
+          <div class="my-auto py-6 grid grid-cols-12 gap-3 items-stretch relative">
+            <div class="col-span-12 md:col-span-8 bg-neutral-50 border border-black/5 p-2 rounded-xs group cursor-pointer relative" id="p3-g1-lightbox">
+              <img src="https://picsum.photos/seed/culinary1/420/280" 
+                   alt="Fine tableware table play with citrus shadows" 
+                   class="w-full aspect-[4/3] object-cover rounded-xs"
+                   referrerpolicy="no-referrer" />
+              <div class="absolute bottom-4 right-4 font-mono text-[8px] bg-white/95 text-neutral-600 px-2 py-0.5 rounded border border-black/5 shadow-xs">CRAFT STILL LIFE</div>
+            </div>
+            
+            <div class="col-span-12 md:col-span-4 flex flex-col justify-between gap-2.5">
+              <div class="bg-[#FFC72C]/10 dynamic-theme-bg-light border border-black/5 p-2 rounded-xs group cursor-pointer relative flex-grow" id="p3-g2-lightbox">
+                <img src="https://picsum.photos/seed/culinary2/200/200" 
+                     alt="Porcelain cup and shadow" 
+                     class="w-full aspect-square object-cover rounded-xs"
+                     referrerpolicy="no-referrer" />
+                <div class="absolute top-4 left-4 font-mono text-[8px] bg-[#FFC72C] dynamic-theme-bg text-black font-extrabold px-1.5 py-0.5 rounded">08F</div>
+              </div>
+              <div class="text-[10px] text-neutral-400 font-mono leading-tight pl-2 py-1">
+                &ldquo;Sweet juices and light intersections.&rdquo;
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom details -->
+          <div class="flex items-center justify-between border-t border-neutral-100 pt-4 w-full">
+            <div>
+              <h4 class="text-xs font-mono font-bold text-neutral-800 uppercase tracking-widest mb-0.5">Title Here</h4>
+              <p class="text-[10px] font-mono text-neutral-400">CITRIC HARVEST PATTERNS</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-mono font-bold px-2 py-0.5 bg-neutral-100 text-neutral-700 rounded select-all" title="Shoot Year">2021</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 9: BACK COVER & HIRE JAMES -->
+        <div data-page-index="9" class="page-wrapper h-full flex flex-col justify-between p-8 md:p-11 relative overflow-hidden bg-zinc-950 text-neutral-300 select-text">
+          <!-- Fine print elements -->
+          <div class="absolute top-4 left-4 w-4 h-4 border-t border-l border-neutral-800 pointer-events-none"></div>
+          <div class="absolute top-4 right-4 w-4 h-4 border-t border-r border-neutral-800 pointer-events-none"></div>
+          
+          <!-- Top area: Header & Closing -->
+          <div class="flex justify-between items-start border-b border-neutral-800 pb-4">
+            <div>
+              <span class="text-[9px] font-mono tracking-widest text-[#FFC72C] uppercase dynamic-theme-text font-bold block mb-1">09 / BACK COVER</span>
+              <h2 class="text-xl font-display font-bold uppercase tracking-tight text-white mb-0">Get In Touch</h2>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-mono text-[#FFC72C] dynamic-theme-text font-bold block">JAMES DON</span>
+              <span class="text-[8px] font-mono text-neutral-500 uppercase tracking-widest block">EST &bull; 2026</span>
+            </div>
+          </div>
+
+          <!-- Middle Section: Interactive Message Form -->
+          <div class="my-auto py-4">
+            <p class="text-[11px] text-neutral-400 font-mono mb-4 text-center md:text-left leading-normal">
+              Interested in custom print booklets, commercial assignments, or editorial collaboration? Drop James a direct message below.
+            </p>
+            
+            <form id="contact-form-replica" class="space-y-2.5" onsubmit="event.preventDefault();">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="form-name" class="block text-[9px] font-mono uppercase text-neutral-400 mb-1">Your Name</label>
+                  <input type="text" id="form-name" required placeholder="James" class="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#FFC72C] dynamic-theme-focus-border transition-colors font-mono" />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-[9px] font-mono uppercase text-neutral-400 mb-1">Email Address</label>
+                  <input type="email" id="form-email" required placeholder="you@address.com" class="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#FFC72C] dynamic-theme-focus-border transition-colors font-mono" />
+                </div>
+              </div>
+              
+              <div>
+                <label for="form-message" class="block text-[9px] font-mono uppercase text-neutral-400 mb-1">Message</label>
+                <textarea id="form-message" rows="3" required placeholder="Hi James, I would love to collaborate on..." class="w-full bg-neutral-900 border border-neutral-800 rounded px-2.5 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#FFC72C] dynamic-theme-focus-border transition-colors font-mono resize-none"></textarea>
+              </div>
+              
+              <button type="submit" id="form-submit-btn" class="w-full bg-[#FFC72C] text-black hover:bg-[#FFC72C]/90 font-mono font-bold text-xs uppercase tracking-widest py-2 rounded transition-colors cursor-pointer dynamic-theme-bg shadow-md">
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Bottom: Contacts info & visual seal -->
+          <div class="flex justify-between items-end pt-4 border-t border-neutral-800">
+            <div class="text-[9px] font-mono text-neutral-500 leading-tight space-y-0.5">
+              <div>Phone: +45 88 92 10 03</div>
+              <div>Copenhagen, Denmark</div>
+              <div>@jamesdon_photo</div>
+            </div>
+            
+            <!-- Graphic Design accent seal -->
+            <div class="w-10 h-10 border border-neutral-800 bg-neutral-900 flex items-center justify-center rounded-xs transition-transform duration-300 hover:rotate-180" title="Authenticity Stamp">
+              <span class="font-display font-black text-xs text-[#FFC72C] dynamic-theme-text select-none">JD</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= LIGHTBOX PREVIEW MODAL ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+      <button id="lightbox-close" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer border border-white/5 shadow-md active:scale-95" aria-label="Close Lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      
+      <!-- Content Container -->
+      <div class="max-w-4xl p-4 flex flex-col items-center gap-4">
+        <div class="relative bg-neutral-900 border border-white/10 p-1.5 rounded shadow-2xl overflow-hidden max-h-[80vh] flex items-center justify-center">
+          <img id="lightbox-image" src="" alt="High resolution preview" class="max-w-full max-h-[70vh] object-contain rounded-xs" referrerpolicy="no-referrer" />
+        </div>
+        <div class="text-center">
+          <h4 id="lightbox-title" class="text-white font-display font-bold text-sm tracking-wide uppercase">Photo Title</h4>
+          <p id="lightbox-desc" class="text-neutral-400 font-mono text-[10px] mt-1 uppercase tracking-wider">James Don Fine Photography Studio</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client-Side App Bootstrap file -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

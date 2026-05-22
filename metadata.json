@@ -1,0 +1,6 @@
+{
+  "name": "James Don Portfolio",
+  "description": "An interactive digital replica of the James Don Photographer yellow-themed portfolio booklet, presenting spread designs, modern aesthetic grids, and interactive brochure browsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
